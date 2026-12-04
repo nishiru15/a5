@@ -1,0 +1,43 @@
+.marquee{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border-bottom: 4px dotted var(--dark-yellow);
+    background: linear-gradient(var(--pink), var(--light-pink));
+    padding: 1rem 1.5 reml
+}
+
+.logo{
+    font-family: 'Limelight', serif;
+    font-size: 1.75rem;
+    color: var(--darker-pink);
+    text-decoration: none;
+}
+
+nav ul{
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a{
+  color: var(--font);
+  text-decoration: none;
+  font-weight: 600;
+  padding:0.4rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+nav a:hover, nav a.active{ 
+    border-color:var(--dark-pink);
+    background: var(--yellow);
+}
+
+@media (max-width: 600px){
+  .marquee {flex-direction: column; text-align: center;}
+}

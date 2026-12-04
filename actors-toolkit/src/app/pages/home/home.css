@@ -1,0 +1,20 @@
+.hero{
+  text-align:center;
+  padding: 3rem 1rem;
+}
+
+.hero h1{ 
+    font-size: clamp(2rem, 5vw, 3.25rem); 
+    margin-bottom: 0.5rem; 
+}
+
+.hero p{ 
+    max-width: 40rem; 
+    margin: 0 auto 1.5rem; 
+}
+
+.actions{
+    display: flex; gap: 1rem; 
+    justify-content: center; 
+    flex-wrap: wrap;
+}

@@ -1,1 +1,123 @@
 /* You can add global styles to this file, and also import other style files */
+:root{
+   --pink: #f7c6d9;
+   --light-pink: #fde4ee;
+   --dark-pink: #b8336a;
+   --darker-pink: #8f2652;
+   --yellow: #fff1b8;
+   --dark-yellow: #f2c94c;
+   --white: #fffdf5;
+   --font: #3a2a33;
+   --radius: 12px;
+}
+
+*{box-sizing: border-box;}
+
+body{
+   margin:0;
+   font-family: 'Source Sans 3', system-ui, sans-serif;
+   font-size: 1.05rem;
+   line-height: 1.6;
+   color: var(--font);
+   background: var(--white);
+}
+
+h1, h2, h3{
+  font-family:'Limelight', Georgia, serif;
+  color: var(--dark-pink);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+a{
+    color: var(--dark-pink);
+}
+
+main{
+  max-width: 1100px;
+  margin:0 auto;
+  padding: 1.5rem;
+}
+
+.btn {
+  font: inherit;
+  font-weight:600;
+  background: var(--dark-pink);
+  color:#fff;
+  border: 2px solid var(--dark-pink);
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  text-decoration:none;
+  display: inline-block ;
+}
+
+.btn:hover{ 
+    background: var(--darker-pink); 
+    border-color: var(--darker-pink);
+}
+
+.btn-outline{ 
+    background: var(--yellow); 
+    color: var(--dark-pink);
+}
+
+.btn-outline:hover{ 
+    color: var(--darker-pink);
+    background: var(--dark-yellow); 
+}
+
+.card{
+  background: #fff;
+  border: 2px solid var(--dark-yellow);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 4px 0 var(--pink);
+}
+
+input, select,textarea{
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--pink);
+  border-radius: 8px;
+  background: #fff;
+}
+:focus-visible{
+  outline: 3px solid var(--dark-pink);
+  outline-offset: 3px;
+}
+
+.skip-link{
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  background: var(--yellow);
+  color: var(--font);
+  padding: 0.5rem 1rem ;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+
+.skip-link:focus{ 
+    left: 0.5rem; 
+}
+
+.visually-hidden{
+  position: absolute;
+  width: 1px; 
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media(prefers-reduced-motion: reduce){
+  * {transition: none!important; animation: none!important;}
+}
+
+@media(max-width: 600px){
+  main{
+    padding: 1rem;
+}
+}
