@@ -1,8 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
 import {PersonResult, Tmdb} from '../../services/tmdb';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-actor-card',
   styleUrl: './actor-card.css',
   templateUrl: './actor-card.html',
