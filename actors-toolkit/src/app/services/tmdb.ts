@@ -19,6 +19,32 @@ export interface PeopleResponse{
     results: PersonResult[];
 }
 
+export interface PersonDetails{
+    id: number;
+    name: string;
+    biography: string;
+    birthday: string| null;
+    deathday: string| null;
+    place_of_birth: string | null;
+    profile_path: string| null;
+    known_for_department: string;
+}
+
+export interface Credit{
+    id: number;
+    credit_id: string;
+    media_type: 'movie'| 'tv';
+    title? : string;           
+    name?: string;            
+    character?: string;
+    release_date? : string;    
+    first_air_date? : string;  
+}
+
+export interface CreditsResponse{
+    cast: Credit[];
+}
+
 @Injectable({providedIn: 'root' })
 
 export class Tmdb{
@@ -40,6 +66,13 @@ export class Tmdb{
         return this.http.get<PeopleResponse>(`${this.baseUrl}/person/popular`, {headers: this.headers, params});
     }
 
+    getPerson(id: number): Observable<PersonDetails>{
+        return this.http.get<PersonDetails>(`${this.baseUrl}/person/${id}`, {headers: this.headers});
+    }
+
+     getCredits(id: number): Observable<CreditsResponse>{
+        return this.http.get<CreditsResponse>(`${this.baseUrl}/person/${id}/combined_credits`,{headers: this.headers});
+    } 
 
     imageUrl(path: string| null, size ='w185'){
         return path ? `https://image.tmdb.org/t/p/${size}${path}` : '';
