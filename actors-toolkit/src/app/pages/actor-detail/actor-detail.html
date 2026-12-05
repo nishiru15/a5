@@ -1,1 +1,89 @@
-<p>actor-detail works!</p>
+<a routerLink="/study" class="back">← Back to search</a>
+
+@if(loading()){
+    <p aria-live="polite">Loading…</p>
+}
+@else if (error()){
+    <p role="alert">{{ error() }}</p>
+}
+@else if(person(); as p){
+    <section class="profile card">
+        @if(photo()){
+        <img [src]="photo()" [alt]="'Headshot of ' + p.name">
+        }
+        <div>
+        <h1>{{p.name }}</h1>
+        @if(p.birthday) {
+            <p class="meta">
+            Born {{p.birthday }}
+            @if(p.place_of_birth) { in {{ p.place_of_birth}}}
+            </p>
+        }
+        @if(stats(); as s){
+            <ul class="stats">
+            <li><strong>{{s.total }}</strong> credits</li>
+            <li><strong>{{s.first}}</strong> first credit</li>
+            <li><strong>{{s.yearsActive }}</strong> years active</li>
+            @if (s.ageAtFirst!== null) {
+                <li><strong>{{s.ageAtFirst }}</strong> age at first credit</li>
+            }
+            </ul>
+        }
+
+        @if(p.biography) {
+            <p class="bio">{{p.biography}}</p>
+        }
+        </div>
+    </section>
+
+    <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Career timeline</h2>
+        <div class="controls">
+        <div class="toggle" role="group" aria-label="Filter by type">
+            @for(f of filters; track f.value){
+            <button
+                type="button"
+                class="btn"
+                [class.btn-outline]="mediaFilter() !== f.value"
+                [attr.aria-pressed]="mediaFilter() === f.value"
+                (click)="mediaFilter.set(f.value)">
+                {{ f.label }}
+            </button>
+            }
+        </div>
+
+        <button type="button" class="btn btn-outline" (click)="newestFirst.set(!newestFirst())">
+            {{newestFirst()? 'Show oldest first': 'Show newest first'}}
+        </button>
+
+        <label class="check">
+            <input type="checkbox" [checked]="hideSelf()" (change)="hideSelf.set(!hideSelf())">
+            Hide appearances as themselves
+        </label>
+        </div>
+
+        <ol class="timeline">
+            @for(group of timeline(); track group.year){
+            <li>
+            <h3>
+                {{group.year }}
+                @if(group.age!== null){ 
+                    <span class="age">age ~{{ group.age}}</span>}
+            </h3>
+            <ul>
+                @for(c of group.credits; track c.credit_id){
+                <li>
+                    <span class="kind">{{c.media_type === 'tv'? 'TV': 'Film'}}</span>
+                    <strong>{{creditTitle(c) }}</strong>
+                    @if (c.character) { as {{ c.character}}}
+                </li>
+                }
+            </ul>
+            </li>
+        }
+        @empty{
+            <li>No credits match these filters.</li>
+        }
+        </ol>
+    </section>
+    }
