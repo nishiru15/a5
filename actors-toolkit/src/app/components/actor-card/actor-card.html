@@ -1,0 +1,13 @@
+<article class="card actor-card">
+    @if(photo()){
+        <img [src]="photo()" [alt]="'Headshot of ' + actor().name" loading="lazy">
+    } 
+    @else{
+        <div class="no-photo" aria-hidden="true">🎭</div>
+    }
+    <h3>{{ actor().name}}</h3>
+    <p class="dept">{{ actor().known_for_department}}</p>
+    @if(knownFor()) {
+        <p class="known">Known for: {{ knownFor()}}</p>
+    }
+</article>

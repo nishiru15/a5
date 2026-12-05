@@ -481,3 +481,5 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+actors-toolkit/src/app/tmdb-token.ts

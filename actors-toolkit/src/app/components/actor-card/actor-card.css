@@ -1,0 +1,38 @@
+.actor-card{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-align: center;
+    }
+
+img,.no-photo{
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--light-pink);
+    }
+
+.no-photo{
+    display: flex;
+    align-items:center;
+    justify-content: center ;
+    font-size: 3rem;
+}
+
+h3{
+    font-size: 1.15rem;
+    margin: 0.75rem 0 0.25rem;
+}
+
+
+.dept{
+    margin: 0;
+    font-weight: 600;
+    color: var(--darker-pink);
+}
+
+.known{
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
