@@ -1,0 +1,145 @@
+.back{
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.profile{
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.profile img{
+    width: 100%;
+    border-radius: 8px;
+}
+
+.profile h1{
+    margin-top: 0;
+}
+
+.meta{
+    margin-top: -0.5rem;
+    font-style:italic;
+}
+.bio{
+    white-space: pre-line;
+}
+
+.stats{
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.stats li{
+    background : var(--yellow);
+    border: 2px dotted var(--dark-pink);
+    border-radius:var(--radius);
+    padding: 0.5rem 0.9rem;
+    text-align: center;
+}
+.stats strong{
+    display: block;
+    font-size: 1.4rem;
+    color:var(--dark-pink);
+}
+
+.controls{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.toggle{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.check{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor:pointer;
+}
+
+.timeline{
+    list-style: none;
+    padding: 0 0 0 1.5rem;
+    border-left: 4px dotted var(--pink);
+}
+
+.timeline> li{
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.timeline> li::before{
+    content: '';
+    position: absolute;
+    left:calc(-1.5rem - 13px);
+    top: 0.35rem;
+    width: 16px;
+    height: 16px;
+    border-radius:50%;
+    background: var(--dark-pink);
+    border: 3px solid var(--yellow);
+}
+.timeline h3{
+    margin: 0 0 0.25rem;
+    font-size: 1.3rem;
+}
+
+.age{
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    color: var(--font);
+    background:var(--light-pink);
+    border-radius:999px;
+    padding: 0.1rem 0.6rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+.timeline ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline ul li{
+    padding: 0.2rem 0;
+}
+
+.kind
+{
+    display: inline-block;
+    min-width: 2.75rem;
+    font-size:0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    background:var(--yellow);
+    border:1px solid var(--dark-yellow);
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    margin-right: 0.4rem;
+}
+
+
+@media(max-width: 600px) {
+    .profile{
+        grid-template-columns: 1fr;
+    }
+    .profile img{
+        max-width: 200px;
+        margin: 0 auto;
+        display: block;
+    }
+}
