@@ -1,0 +1,31 @@
+<article class="card audition"[attr.data-status]="audition().status">
+    <header>
+        <h3>{{ audition().role }}</h3>
+        <span class="type">{{ audition().type }}</span>
+    </header>
+    <p class="project">{{ audition().project}}</p>
+    <p class="meta">
+        {{ audition().date | date: 'mediumDate' }}
+        @if(audition().castingDirector) { · Casting: {{ audition().castingDirector }} }
+    </p>
+    @if(audition().notes){
+        <p class="notes">{{ audition().notes }}</p>
+    }
+    <div class="actions">
+        <label>
+        <span class="visually-hidden">Status for {{ audition().role}}</span>
+        <select (change)="onStatusChange($event)">
+            @for(s of statuses; track s) {
+            <option [value]="s" [selected]="s === audition().status">{{ s}}</option>
+            }
+        </select>
+        </label>
+        <button
+            type="button"
+            class="btn btn-outline small"
+            [attr.aria-label]="'Delete audition for ' + audition().role"
+            (click)="deleted.emit()">
+            Delete
+        </button>
+    </div>
+</article>
