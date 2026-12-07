@@ -45,6 +45,38 @@
             <p class="saved" aria-live="polite">{{ savedMessage() }}</p>
         </form>
     </section>     
+    <section aria-labelledby="list-heading">
+        <h2 id="list-heading">Your auditions</h2>
+        <div class="filters">
+        <label for="search" class="visually-hidden">Search auditions</label>
+        <input id="search" type="search" placeholder="Search role, project, or casting" (input)="onSearch($event)">
+        <label for="filter" class="visually-hidden">Filter by status</label>
+        <select id="filter" (change)="onFilter($event)">
+            <option value="All">All statuses</option>
+            @for(s of statuses; track s){
+                <option [value]="s">{{ s }}</option>
+            }
+            </select>
+        </div>
+        <p class="count" aria-live="polite">Showing {{ visible().length }} of {{ stats().total }}</p>
+        <ul class="list">
+        @for(a of visible(); track a.id){
+            <li>
+                <app-audition-card [audition]="a" (statusChange)="changeStatus(a, $event)" (deleted)="remove(a)" />
+            </li>
+        } 
+        @empty{
+            <li class="empty">
+                @if(stats().total=== 0){
+                    No auditions yet. Log your first one!
+                } 
+                @else{
+                    No auditions match your search.
+                }
+            </li>
+        }
+        </ul>
+    </section>    
 </div>       
 
 
