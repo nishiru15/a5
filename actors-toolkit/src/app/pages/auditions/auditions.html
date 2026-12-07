@@ -1,1 +1,50 @@
-<p>auditions works!</p>
+<h1>Audition tracker</h1>
+<p>Log every audition, follow up on callbacks, and see your progress. Your auditions are saved in this browser.</p>
+
+<section class="stats" aria-label="Audition stats">
+    <div><strong>{{ stats().total }}</strong> auditions</div>
+    <div><strong>{{ stats().callbacks }}</strong> callbacks</div>
+    <div><strong>{{stats().booked }}</strong> booked</div>
+    <div><strong>{{ stats().callbackRate }}%</strong> callback rate</div>
+</section>
+
+<div class="layout">
+    <section class="card form-card" aria-labelledby="add-heading">
+        <h2 id="add-heading">Log an audition</h2>
+        <form #f="ngForm" (ngSubmit)="addAudition(f)">
+            <label for="role">Role <span aria-hidden="true">*</span></label>
+            <input id="role" name="role" [(ngModel)]="draft.role" required>
+            <label for="project">Project <span aria-hidden="true">*</span></label>
+            <input id="project" name="project" [(ngModel)]="draft.project" required>
+            <div class="row">
+                <div>
+                    <label for="type">Type</label>
+                    <select id="type" name="type" [(ngModel)]="draft.type">
+                        @for(t of types; track t){
+                            <option [value]="t">{{ t }}</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label for="date">Date</label>
+                    <input id="date" name="date" type="date" [(ngModel)]="draft.date" required>
+                </div>
+            </div>
+            <label for="cd">Casting director</label>
+            <input id="cd" name="castingDirector" [(ngModel)]="draft.castingDirector">
+            <label for="status">Status</label>
+            <select id="status" name="status" [(ngModel)]="draft.status">
+                @for(s of statuses; track s){
+                <option [value]="s">{{ s }}</option>
+                }
+            </select>
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" [(ngModel)]="draft.notes"
+                placeholder="Sides, what went well, what to work on"></textarea>
+            <button class="btn" type="submit" [disabled]="f.invalid">Save audition</button>
+            <p class="saved" aria-live="polite">{{ savedMessage() }}</p>
+        </form>
+    </section>     
+</div>       
+
+
