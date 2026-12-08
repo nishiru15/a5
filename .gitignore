@@ -483,3 +483,4 @@ FodyWeavers.xsd
 *.sln.iml
 
 actors-toolkit/src/app/tmdb-token.ts
+demo.mov
