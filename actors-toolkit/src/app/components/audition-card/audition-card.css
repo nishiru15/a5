@@ -1,0 +1,77 @@
+.audition{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    border-left: 8px solid var(--pink);
+}
+
+.audition[data-status="Callback"]{ 
+    border-left-color: var(--dark-yellow); 
+}
+
+.audition[data-status="Booked"]{ 
+    border-left-color:var(--dark-pink); 
+}
+
+.audition[data-status="Not cast"]{
+    border-left-color: #c9c2c5; 
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+h3{
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.type{
+    font-size:0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background:var(--yellow);
+    border: 1px solid var(--dark-yellow);
+    border-radius: 4px;
+    padding: 0 0.4rem;
+}
+
+p{
+    margin: 0;
+}
+
+.project{
+    font-weight: 600;
+}
+.meta{
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.notes{
+    font-size: 0.95rem;
+    white-space: pre-line;
+    background:var(--light-pink);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.actions{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+}
+
+.small{
+  padding: 0.3rem 0.9rem;
+  font-size:0.9rem;
+}

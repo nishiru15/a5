@@ -1,0 +1,115 @@
+.stats{
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.stats div{
+    background: var(--yellow);
+    border:2px dotted var(--dark-pink);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.stats strong{
+    display: block;
+    font-family: 'Limelight', serif;
+    font-size: 1.75rem;
+    color: var(--dark-pink);
+}
+
+.layout{
+    display: grid;
+    grid-template-columns:minmax(280px, 360px) 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.form-card h2{
+    margin-top: 0;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+form label{
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.row> div{
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+form .btn{
+    margin-top: 1rem;
+    align-self: flex-start;
+}
+
+.btn:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.saved{
+    min-height: 1.5em;
+    margin: 0.25rem 0 0;
+    font-weight: 600;
+    color: var(--darker-pink);
+}
+
+input.ng-invalid.ng-touched{
+    border-color: var(--darker-pink);
+}
+
+.filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filters input{
+    flex: 1;
+    min-width: 180px;
+}
+
+.count{
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.list{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.empty{
+    grid-column: 1 / -1;
+    text-align:center;
+    padding: 2rem;
+    border: 2px dashed var(--pink);
+    border-radius: var(--radius);
+}
+
+@media(max-width: 800px){
+    .layout{
+        grid-template-columns: 1fr;
+    }
+}
